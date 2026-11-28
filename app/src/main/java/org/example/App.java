@@ -3,12 +3,18 @@
  */
 package org.example;
 
+import io.javalin.Javalin;
+
 public class App {
     public String getGreeting() {
-        return "Hello World!, wazzup?";
+        return "Hello World, wazzup?";
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        var greeting = new App().getGreeting();
+        System.out.println(greeting);
+        var app = Javalin.create(config -> {
+            config.routes.get("/hello-world", ctx -> ctx.result(greeting));
+        }).start(7070);
     }
 }

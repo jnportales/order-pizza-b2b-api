@@ -1,0 +1,9 @@
+default:
+  tags:
+    - jp-runner
+sample:job:
+  script:
+    - echo "Hello World"
+sample:deploy:
+  script:
+    - echo "Hello World"

@@ -24,6 +24,12 @@ public class App {
         System.out.println(greeting);
         OrderPizzaClient client = new OrderPizzaClient();
         Javalin.create(config -> {
+            config.bundledPlugins.enableCors(cors -> {
+                cors.addRule(rule -> {
+                    rule.anyHost();
+                });
+            });
+
             config.routes.get("/hello-world", ctx -> {
                 ctx.result(greeting);
                 logger.warn("GET /hello-world");

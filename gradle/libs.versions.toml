@@ -5,8 +5,10 @@
 guava = "33.5.0-jre"
 junit-jupiter = "6.0.1"
 javalin = "7.3.0"
+slf4j-simple = "2.0.20"
 
 [libraries]
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
 javalin = {module = "io.javalin:javalin", version.ref = "javalin"}
+slf4j-simple = {module = "org.slf4j:slf4j-simple", version.ref = "slf4j-simple"}

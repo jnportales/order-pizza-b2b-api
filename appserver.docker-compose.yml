@@ -1,6 +1,12 @@
 services:
-  order-pizza-ui:
+  prod-order-pizza-b2b-api:
+    image: ${CI_REGISTRY_IMAGE}:${IMAGE_TAG}
+    ports:
+      - "7000:7070"
+    restart: unless-stopped
+  test-order-pizza-b2b-api:
     image: ${CI_REGISTRY_IMAGE}:${IMAGE_TAG}
     ports:
       - "7070:7070"
     restart: unless-stopped
+  

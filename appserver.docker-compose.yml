@@ -1,0 +1,6 @@
+services:
+  order-pizza-ui:
+    image: ${CI_REGISTRY_IMAGE}:${IMAGE_TAG}
+    ports:
+      - "7070:7070"
+    restart: unless-stopped

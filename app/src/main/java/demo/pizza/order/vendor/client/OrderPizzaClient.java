@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class OrderPizzaClient {
 
-    private String baseUrl = "http://localhost:5000";
+    private String baseUrl = "http://appserverw:5000";
     private int defaultTimeout = 30000;
 
     public String fetchOrdersFromVendor() throws Exception {

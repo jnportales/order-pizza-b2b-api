@@ -1,11 +1,48 @@
 default:
   tags:
     - jp-runner
-sample:job:
+stages:
+  - build
+  - publish
+  - deploy
+gradle:build:
+  stage: build
+  image: eclipse-temurin:25-jdk-ubi10-minimal
   script:
-    - echo "Hello World"
-sample:deploy:
-  script:
-    - echo "Hello World"
+    - ./gradlew clean build
+  artifacts:
+    paths:
+      - ./app/build/distributions
+
+# build distributable image and publish to gitlab container registry
+docker:publish:
+  image: docker:cli
+  variables:
+    # image tage to include branch name and short commit sha
+    IMAGE_TAG: $CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
+  rules:
+    # on tag pipeline use CI tag for image tag
+    - if: $CI_COMMIT_TAG
+      variables:
+        IMAGE_TAG: $CI_COMMIT_TAG
+    - when: always
+  stage: publish
+  script:                    #registry.gitlab.com/group/project
+    - "docker build -t ${CI_REGISTRY_IMAGE}:${IMAGE_TAG} ."
+    - echo "${CI_JOB_TOKEN}" | docker login ${CI_REGISTRY} -u ${CI_REGISTRY_USER} --password-stdin
+    - "docker push ${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+
+docker:compose:
+  stage: deploy
   tags:
     - deploy
+  variables:
+    IMAGE_TAG: $CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA
+  script:
+    - docker compose -f appserver.docker-compose.yml up -d
+  rules:
+    - if: $CI_COMMIT_TAG
+      variables:
+        IMAGE_TAG: $CI_COMMIT_TAG
+    - when: always
+

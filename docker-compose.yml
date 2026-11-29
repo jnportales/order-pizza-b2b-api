@@ -1,0 +1,6 @@
+services:
+  order-pizza-b2b-api:
+    build: .
+    ports:
+      - "7070:7070"
+    restart: unless-stopped

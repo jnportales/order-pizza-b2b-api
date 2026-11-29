@@ -7,3 +7,5 @@ sample:job:
 sample:deploy:
   script:
     - echo "Hello World"
+  tags:
+    - deploy

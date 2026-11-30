@@ -9,3 +9,37 @@ Mock B2B layer for [order-pizza-ui/](https://github.com/jnportales/order-pizza-u
 # Need for B2B layer
 * B2B would limit, monitor, and secure connections between our systems and the vendor.
 * Also it would define the endpoints allowed through company firewalls
+
+# Human Development Tools Used
+This are notable tools, but not an inclusive list
+* OS: Linux Mint
+* IDE: Codium
+* Language: Java JDK 25
+* VCS and repository: Git and Github.com
+* CI/CD Platform: Gitlab.com
+  * Container Registry: Gitlab.com
+* Java Runtime Environment: JRE 25
+* Software Image Management and Container Orchestration: Docker; Docker Compose;
+  * Containerized JRE 25
+
+# Testing Tools
+Because this project is to illustrated a design choice and no actual logic was needed there are no testing practices besides Integration Testing.
+* Integration Testing
+  * Postman
+
+# AI Tools Used
+* LLMs
+  * local LLM served by ollama
+    * gemma4:12b
+  * gemini 3.5 Flash Lite
+  * https://gemini.google.com/app
+  * google search
+* Opencode
+  * Opencode was the sole AI coding agent used
+    * gemma4:12b
+    * gemini 3.5 Flash Lite
+
+# Development Methodology
+This project is primarily a passthrough or proxy, as it is again illustrative of design choice. AI was primarily used to generate the Java code, but it was done in an iterative style defining and developing single endpoints at a time. AI was used to refactor the client code into it's own class. I had to fix several mistakes that the AI had made as we iterated through the code creation, and also I modified some of the configurations to meet needs (example: adding a variable to define API client timeouts).
+
+All other CI/CD and Docker/Compose configurations were written by me.

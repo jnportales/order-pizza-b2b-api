@@ -47,8 +47,12 @@ This project is primarily a passthrough or proxy, as it is again illustrative of
 All other CI/CD and Docker/Compose configurations were written by me.
 
 # Usage
-clone repository locally. This application is designed to run against a "vendor api" that runs locally in my own environment. In order to run the full ui and this B2B api on your local machine checkout the `config-for-localhost-vendor` branch. Then build and run the app with gradle.
+Clone repository locally. This application is designed to run against a "vendor api" that runs locally in my own environment. In order to run the full ui and this B2B api on your local machine checkout the `config-for-localhost-vendor` branch. Then build and run the app with gradle.
 ```bash
 git checkout config-for-localhost-vendor
 ./gradlew clean build app:run
 ```
+Also clone and setup the faux vendor api from one of the following locations:
+* https://github.com/ryan-jeffords-heb/order-pizza-api
+* https://github.com/jnportales/order-pizza-api
+  * this is configured for python3

@@ -16,8 +16,10 @@ This are notable tools, but not an inclusive list
 * IDE: Codium
 * Language: Java JDK 25
 * VCS and repository: Git and Github.com
+* [https://github.com/jnportales/order-pizza-b2b-api](CI/CD for order-pizza-b2b-api)
 * CI/CD Platform: Gitlab.com
   * Container Registry: Gitlab.com
+  * [https://gitlab.com/order-pizza-demo/order-pizza-b2b-api/-/pipelines](CI/CD for order-pizza-b2b-api)
 * Java Runtime Environment: JRE 25
 * Software Image Management and Container Orchestration: Docker; Docker Compose;
   * Containerized JRE 25

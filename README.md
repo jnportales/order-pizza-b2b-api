@@ -45,3 +45,10 @@ Because this project is to illustrated a design choice and no actual logic was n
 This project is primarily a passthrough or proxy, as it is again illustrative of design choice. AI was primarily used to generate the Java code, but it was done in an iterative style defining and developing single endpoints at a time. AI was used to refactor the client code into it's own class. I had to fix several mistakes that the AI had made as we iterated through the code creation, and also I modified some of the configurations to meet needs (example: adding a variable to define API client timeouts).
 
 All other CI/CD and Docker/Compose configurations were written by me.
+
+# Usage
+clone repository locally. This application is designed to run against a "vendor api" that runs locally in my own environment. In order to run the full ui and this B2B api on your local machine checkout the `config-for-localhost-vendor` branch. Then build and run the app with gradle.
+```bash
+git checkout config-for-localhost-vendor
+./gradlew clean build app:run
+```

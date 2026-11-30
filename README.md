@@ -4,7 +4,7 @@ Mock B2B layer for [order-pizza-ui/](https://github.com/jnportales/order-pizza-u
 # Need for Internal API
 * Our own internal systems should control our Web UI. If we connect our Web UI direct to the vendor then we are essentially handing over control of our Web UI to the vendor.
 * Our internal systems should define and decide how and when to communicate with the vendor backend. Opening our vendor communications to client browsers is a security risk where bad-actors can contact the vendor backend on our behalf.
-* Vendor communication through our internal systems also allows us to gather statistics, monitor activity and traffic, alert on issues or errors, and cache data.
+* Vendor communication through our internal stems also allows us to gather statistics, monitor activity and traffic, alert on issues or errors, and cache data.
 
 # Need for B2B layer
 * B2B would limit, monitor, and secure connections between our systems and the vendor.
